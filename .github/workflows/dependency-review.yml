@@ -8,15 +8,4 @@ permissions:
 
 jobs:
   review:
-    name: Review dependency changes
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      - name: Check out the source
-        uses: actions/checkout@v7
-
-      - name: Reject vulnerable dependency changes
-        uses: actions/dependency-review-action@v5
-        with:
-          fail-on-severity: high
+    uses: orchidsoftware/.github/.github/workflows/dependency-review.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1

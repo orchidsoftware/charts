@@ -20,13 +20,9 @@ jobs:
     steps:
       - name: Check out the source
         uses: actions/checkout@v7
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
+      - uses: orchidsoftware/.github/actions/npm-ci@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
         with:
-          node-version: 22.12.0
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
+          node: "22.12.0"
       - name: Install browsers for distribution smoke tests
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Verify source, policies, types, bundle size and distribution
@@ -59,13 +55,9 @@ jobs:
     steps:
       - name: Check out the source
         uses: actions/checkout@v7
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
+      - uses: orchidsoftware/.github/actions/npm-ci@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
         with:
-          node-version: 22.12.0
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
+          node: "22.12.0"
       - name: Install the required browsers
         run: npx playwright install --with-deps ${{ matrix.browsers }}
       - name: Run the browser gate and record timings
@@ -101,13 +93,9 @@ jobs:
     steps:
       - name: Check out the source
         uses: actions/checkout@v7
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
+      - uses: orchidsoftware/.github/actions/npm-ci@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
         with:
-          node-version: 26.x
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
+          node: "26.x"
       - name: Verify strict types and build on the second Node.js version
         run: npm run typecheck && npm run build:library && npm run test:ssr:built && npm run pack:check
 

@@ -99,10 +99,16 @@ jobs:
       - name: Verify strict types and build on the second Node.js version
         run: npm run typecheck && npm run build:library && npm run test:ssr:built && npm run pack:check
 
+  typos:
+    uses: orchidsoftware/.github/.github/workflows/typos.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
+
+  semgrep:
+    uses: orchidsoftware/.github/.github/workflows/semgrep.yml@f3f586c769dc81c51e18f29f51684af6d7a6aad2 # v1
+
   quality:
     name: Complete quality gate (Node.js 22.12.0)
     if: always()
-    needs: [static, browser, toolchain]
+    needs: [static, browser, toolchain, typos, semgrep]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -110,8 +116,12 @@ jobs:
         env:
           STATIC_RESULT: ${{ needs.static.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
+          TYPOS_RESULT: ${{ needs.typos.result }}
+          SEMGREP_RESULT: ${{ needs.semgrep.result }}
           TOOLCHAIN_RESULT: ${{ needs.toolchain.result }}
         run: |
           test "$STATIC_RESULT" = success
           test "$BROWSER_RESULT" = success
           test "$TOOLCHAIN_RESULT" = success
+          test "$TYPOS_RESULT" = success
+          test "$SEMGREP_RESULT" = success

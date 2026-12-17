@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out the source
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: orchidsoftware/.github/actions/npm-ci@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
         with:
           node: "22.12.0"
@@ -54,7 +54,7 @@ jobs:
             command: npm run test:compatibility
     steps:
       - name: Check out the source
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: orchidsoftware/.github/actions/npm-ci@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
         with:
           node: "22.12.0"
@@ -70,7 +70,7 @@ jobs:
         run: npm run test:demo-loading
       - name: Upload coverage report
         if: ${{ always() && matrix.suite == 'coverage' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: coverage-report
           path: coverage/
@@ -78,7 +78,7 @@ jobs:
           retention-days: 14
       - name: Upload timings and browser diagnostics
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: browser-${{ matrix.suite }}
           path: .vitest-attachments/
@@ -92,7 +92,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out the source
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: orchidsoftware/.github/actions/npm-ci@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
         with:
           node: "26.x"

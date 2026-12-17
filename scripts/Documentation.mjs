@@ -16,13 +16,7 @@ const guideNames = [
   "api-reference",
 ];
 
-function escapeHtml(value) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
-}
+const { escapeHtml } = new MarkdownIt().utils;
 
 function pagePath(name) {
   return name === "readme" ? "index.html" : `${name}.html`;

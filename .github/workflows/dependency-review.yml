@@ -8,4 +8,4 @@ permissions:
 
 jobs:
   review:
-    uses: orchidsoftware/.github/.github/workflows/dependency-review.yml@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
+    uses: orchidsoftware/.github/.github/workflows/dependency-review.yml@1699971b8e0949218ee06cc6f1030b0ddf7ad115 # v1

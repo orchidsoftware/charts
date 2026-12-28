@@ -16,7 +16,7 @@ jobs:
       - name: Check out the source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: orchidsoftware/.github/actions/npm-ci@028815464d1b10d5a55eaca6bfdd632ced57bcc6 # v1
+      - uses: orchidsoftware/.github/actions/npm-ci@1699971b8e0949218ee06cc6f1030b0ddf7ad115 # v1
         with:
           node: "24.x"
 

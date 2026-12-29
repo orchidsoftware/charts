@@ -48,6 +48,27 @@ const CARTESIAN_SERIES_TYPES = new Set([
   CHART_BUBBLE,
 ]);
 
+const SERIES_DATA_KEYS = [
+  "labels",
+  "datasets",
+];
+
+const CARTESIAN_DATA_KEYS = [
+  ...SERIES_DATA_KEYS,
+  "markers",
+  "regions",
+];
+
+const POINT_KEYS = [
+  "x",
+  "y",
+];
+
+const BUBBLE_POINT_KEYS = [
+  ...POINT_KEYS,
+  "r",
+];
+
 /**
  * Creates one normalized series while retaining local presentation.
  *
@@ -137,17 +158,7 @@ function normalizeDatasets(data, colors = DEFAULT_COLORS, type) {
  * @returns {void} Exhaustive public records pass unchanged.
  */
 function validateSeriesScene(type, data) {
-  const allowed = CARTESIAN_SERIES_TYPES.has(type)
-    ? [
-        "labels",
-        "datasets",
-        "markers",
-        "regions",
-      ]
-    : [
-        "labels",
-        "datasets",
-      ];
+  const allowed = CARTESIAN_SERIES_TYPES.has(type) ? CARTESIAN_DATA_KEYS : SERIES_DATA_KEYS;
 
   validateObjectKeys(data, allowed, "chart data");
 }
@@ -444,17 +455,7 @@ function validateNonNegativeData(type, datasets) {
  * @returns {void} Recognized key sets pass unchanged.
  */
 function validateSeriesDataKeys(type, data) {
-  const allowed = CARTESIAN_SERIES_TYPES.has(type)
-    ? [
-        "labels",
-        "datasets",
-        "markers",
-        "regions",
-      ]
-    : [
-        "labels",
-        "datasets",
-      ];
+  const allowed = CARTESIAN_SERIES_TYPES.has(type) ? CARTESIAN_DATA_KEYS : SERIES_DATA_KEYS;
 
   validateObjectKeys(data, allowed, "chart data");
 
@@ -526,17 +527,7 @@ function validateDatasetNestedKeys(dataset, subtype) {
     return;
   }
 
-  const pointKeys =
-    subtype === CHART_BUBBLE
-      ? [
-          "x",
-          "y",
-          "r",
-        ]
-      : [
-          "x",
-          "y",
-        ];
+  const pointKeys = subtype === CHART_BUBBLE ? BUBBLE_POINT_KEYS : POINT_KEYS;
 
   for (const point of dataset.values) {
     if (isRecord(point)) {
@@ -545,4 +536,17 @@ function validateDatasetNestedKeys(dataset, subtype) {
   }
 }
 
-export { normalizePoint, normalizeDatasets, validateSeriesScene, validateChartData, validateSeriesDataKeys };
+export {
+  BUBBLE_POINT_KEYS,
+  CARTESIAN_DATA_KEYS,
+  DATASET_BAR_KEYS,
+  DATASET_BASE_KEYS,
+  DATASET_LINE_KEYS,
+  POINT_KEYS,
+  SERIES_DATA_KEYS,
+  normalizePoint,
+  normalizeDatasets,
+  validateSeriesScene,
+  validateChartData,
+  validateSeriesDataKeys,
+};

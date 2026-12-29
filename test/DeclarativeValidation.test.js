@@ -53,6 +53,12 @@ describe("declarative configuration validation", () => {
       "Unsupported chart config key: legend",
     ],
     [
+      "heatmap derived height",
+      HeatmapChart,
+      { data: heatmapData(), height: null },
+      "Unsupported chart config key: height",
+    ],
+    [
       "timesheet config key",
       TimesheetChart,
       { data: timesheetData(), frameless: null },
@@ -117,13 +123,6 @@ describe("declarative configuration validation", () => {
     ],
   ])("rejects %s", (_name, definition, config, message) => {
     expectFailure(() => definition.from("#chart", config), message);
-  });
-
-  it("rejects derived heatmap height through the builder boundary", () => {
-    expectFailure(
-      () => HeatmapChart.from("#chart", { height: 180, data: heatmapData() }),
-      "Heatmap height is derived from its adaptive calendar layout",
-    );
   });
 });
 

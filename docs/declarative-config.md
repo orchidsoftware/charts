@@ -58,27 +58,29 @@ fields, marker and region fields, gradient endpoints, and heatmap point map
 entries. Nullish **array elements** are kept and then validated normally, so a
 null label or dataset value still fails with a clear error.
 
-Validation happens before cleanup. An unsupported key is rejected even when
-its value is `null`, so typos never disappear silently. Root config and root
+Key validation happens before cleanup. An unsupported key is rejected even when
+its value is `null`, so typos never disappear silently. Value validation runs
+after cleanup, so omitted optional fields are ignored. Root config and root
 `data` must be objects.
 
 ## Common Chart Options
 
-All chart types accept these chart-level options:
+Chart types share these chart-level options; heatmaps derive `height` instead:
 
-| Option        | Type            | Description                                |
-| ------------- | --------------- | ------------------------------------------ |
-| `title`       | `string`        | Shows a visible title.                     |
-| `description` | `string`        | Adds an accessible SVG description.        |
-| `ariaLabel`   | `string`        | Sets the chart's accessible name.          |
-| `width`       | `number`        | Uses an explicit width in pixels.          |
-| `height`      | `number`        | Sets chart height. Heatmaps derive height. |
-| `colors`      | `string[]`      | Sets the ordered palette for the chart.    |
-| `onSelect`    | `function`      | Receives a selection or `undefined`.       |
-| `data`        | family-specific | Required chart data described below.       |
+| Option        | Type            | Description                             |
+| ------------- | --------------- | --------------------------------------- |
+| `title`       | `string`        | Shows a visible title.                  |
+| `description` | `string`        | Adds an accessible SVG description.     |
+| `ariaLabel`   | `string`        | Sets the chart's accessible name.       |
+| `width`       | `number`        | Uses an explicit width in pixels.       |
+| `height`      | `number`        | Sets chart height.                      |
+| `colors`      | `string[]`      | Sets the ordered palette for the chart. |
+| `onSelect`    | `function`      | Receives a selection or `undefined`.    |
+| `data`        | family-specific | Required chart data described below.    |
 
 Heatmaps do not accept `height` because their layout grows with the calendar
-range. Timesheets accept the common options without `legend`.
+range. Timesheets accept all common options and the family-specific options
+listed below.
 
 ## Shared Options
 
@@ -187,8 +189,9 @@ Heatmap data uses date-keyed values and an optional inclusive range:
 }
 ```
 
-Point keys are ISO calendar dates or decimal Unix seconds. Values must be
-finite numbers. Ranges are inclusive.
+Point keys are ISO calendar dates or decimal Unix seconds. `null` or
+`undefined` entries omit a day; every explicit point value must be a finite
+number. Ranges are inclusive.
 
 ### Timesheet
 

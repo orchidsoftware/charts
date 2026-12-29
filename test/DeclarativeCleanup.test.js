@@ -127,7 +127,6 @@ describe("declarative nullish cleanup", () => {
       description: null,
       ariaLabel: null,
       width: null,
-      height: null,
       colors: null,
       onSelect: null,
       countLabel: null,

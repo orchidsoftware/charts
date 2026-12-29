@@ -143,7 +143,7 @@ const POLAR_AREA_OPTIONS = [
 ];
 
 const HEATMAP_OPTIONS = [
-  ...COMMON_OPTIONS,
+  ...COMMON_OPTIONS.filter((name) => name !== OPTION.height),
   OPTION.countLabel,
   OPTION.radius,
   OPTION.tooltip,
@@ -506,4 +506,4 @@ function buildConfiguredChart(runtime, parent, config) {
   return builder.render();
 }
 
-export { buildConfiguredChart };
+export { AXIS_KEYS, FAMILY_OPTIONS, TOOLTIP_KEYS, buildConfiguredChart };

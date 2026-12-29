@@ -2,6 +2,11 @@ import { isOpacity, isRecord, unknownKey } from "../Validation.js";
 
 import { validateNumber } from "./InputValidation.js";
 
+const GRADIENT_KEYS = [
+  "fromOpacity",
+  "toOpacity",
+];
+
 /**
  * Validates gradient switches and opacity endpoints.
  *
@@ -37,14 +42,11 @@ function validateGradientKeys(value) {
     return;
   }
 
-  const unknown = unknownKey(value, [
-    "fromOpacity",
-    "toOpacity",
-  ]);
+  const unknown = unknownKey(value, GRADIENT_KEYS);
 
   if (unknown) {
     throw new TypeError(`Unsupported gradient option: ${unknown}`);
   }
 }
 
-export { validateGradient, validateGradientKeys };
+export { GRADIENT_KEYS, validateGradient, validateGradientKeys };

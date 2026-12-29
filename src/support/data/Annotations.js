@@ -274,4 +274,12 @@ function validateAnnotationCollectionKeys(collection, { field, keys, concept }) 
   }
 }
 
-export { isValidDash, isLineStyle, isLabelPosition, normalizeCartesianSource, validateAnnotationKeys };
+export {
+  MARKER_KEYS,
+  REGION_KEYS,
+  isValidDash,
+  isLineStyle,
+  isLabelPosition,
+  normalizeCartesianSource,
+  validateAnnotationKeys,
+};

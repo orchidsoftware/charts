@@ -136,13 +136,14 @@ The seven-day delay limits exposure to freshly published breakage and
 supply-chain compromises; packages inside the window become eligible on a later
 dependency refresh instead of bypassing the policy.
 
+Stylesheets are plain CSS, so the optional Sass peer dependency is not
+installed.
+
 The development toolchain shares TypeScript 6.0.3 because current
 `@typescript-eslint` packages require TypeScript below 6.1 and SonarJS below
 6.1. TypeScript 7 can type-check the sources, but ESLint fails against its API
 in the current integration packages, so wait until they declare and implement
-support. Sass stays on the 1.x line because Vite 8 declares `sass: ^1.70.0`;
-Sass 2 is outside that peer range. Revisit both versions when their upstream
-ranges and implementations accept them.
+support. Revisit the version when that upstream support is available.
 
 The `minimatch` override keeps every consumer on the patched 11.x line while
 `eslint-plugin-import-x` also accepts older vulnerable lines; the full lint and

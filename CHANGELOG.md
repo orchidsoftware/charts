@@ -4,6 +4,18 @@ All notable changes to Orchid Charts are documented in this file. The format fol
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Security
+
+- Audit all production and development dependencies at every severity in local checks and CI.
+
+### Changed
+
+- Replace the incompatible Recess ordering configuration with Clean Order 10 and Stylelint Order 8; CSS declarations keep their grouped order.
+- Update ESLint Import X, ESLint JSDoc, and Sass, enforce strict peer dependency resolution, and wait seven days before resolving newly published packages during installs.
+- Use TypeScript 6.0.3 across the lint toolchain and keep Sass on the 1.x line accepted by Vite; TypeScript 7 and Sass 2 fall outside the peer ranges of current dependencies.
+
 ## 0.0.14 - 2026-11-09
 
 ### Fixed

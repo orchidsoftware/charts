@@ -126,8 +126,18 @@ Static/package checks, coverage, performance and three-browser compatibility run
 as independent CI jobs. The existing named complete quality gate aggregates all
 of them, including Node 26 toolchain compatibility, and fails if any dependency
 fails or is cancelled. Local `check` remains a sequential equivalent for the
-mandatory quality checks. CI additionally audits production dependencies and
-inspects the package archive.
+mandatory quality checks, including an audit of all production and development
+dependencies at every severity. CI also inspects the package archive.
+
+Installs use strict peer dependency resolution and wait seven days before
+resolving newly published packages from `.npmrc`.
+The development toolchain shares TypeScript 6.0.3 because current
+`@typescript-eslint` packages require TypeScript below 6.1 and SonarJS below 6.1.
+Sass stays on the 1.x line because Vite 8 declares a peer range below 2.
+Revisit both versions when those peer ranges accept TypeScript 7 and Sass 2.
+The `minimatch` override keeps every consumer on the patched 11.x line while
+`eslint-plugin-import-x` also accepts older vulnerable lines; the full lint and
+package checks exercise that override.
 
 The package job installs all three browsers because `test:dist` exercises native
 import maps in real browsers as well as the browser-free SSR import.

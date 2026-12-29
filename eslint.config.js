@@ -582,7 +582,6 @@ export default [
     files: [
       "test/*.test.js",
       "test/support/VisualFixtures.js",
-      "test/support/MountChart.js",
     ],
     rules: {
       "no-restricted-imports": [

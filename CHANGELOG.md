@@ -4,6 +4,12 @@ All notable changes to Orchid Charts are documented in this file. The format fol
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+- Showcase measured render and update times against Chart.js, ECharts, and ApexCharts on the demo homepage.
+
 ## 0.0.16 - 2026-12-29
 
 ### Added

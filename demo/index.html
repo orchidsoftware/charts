@@ -298,6 +298,92 @@
         </div>
       </section>
 
+      <!-- Performance -->
+      <section id="performance" class="performance-section" aria-labelledby="performance-title">
+        <header class="performance-header">
+          <div>
+            <h2 id="performance-title">Fast for the Everyday 90%.</h2>
+          </div>
+          <p>
+            Most product charts are small, updated often, and need to feel instant. Orchid renders and updates
+            a typical 90-point line in about 1.3 ms — fast enough for the everyday 90% of product screens.
+          </p>
+        </header>
+        <div class="performance-panel">
+          <div class="performance-summary">
+            <span class="performance-label">Median render · 90-point line</span>
+            <strong class="performance-value">1.3<small>ms</small></strong>
+            <p class="performance-note">Under <strong>8%</strong> of a 60 fps frame.</p>
+            <div class="performance-frame" aria-hidden="true">
+              <span class="performance-frame-fill"></span>
+            </div>
+            <div class="performance-frame-labels" aria-hidden="true">
+              <span>0 ms</span>
+              <span>16.7 ms · one frame</span>
+            </div>
+            <dl class="performance-facts">
+              <div>
+                <dt>10-bar chart</dt>
+                <dd>0.9 ms</dd>
+              </div>
+              <div>
+                <dt>500-point line</dt>
+                <dd>2.1 ms</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="performance-compare">
+            <header>
+              <h3>Render time · 90-point line</h3>
+              <span>Lower is better</span>
+            </header>
+            <ol class="performance-bars">
+              <li class="performance-bar-row is-orchid">
+                <span>Orchid Charts</span>
+                <span class="performance-track" aria-hidden="true"
+                  ><i style="--performance-share: 9.3%"></i
+                ></span>
+                <strong>1.3 ms</strong>
+              </li>
+              <li class="performance-bar-row">
+                <span>ECharts</span>
+                <span class="performance-track" aria-hidden="true"
+                  ><i style="--performance-share: 12.1%"></i
+                ></span>
+                <strong>1.7 ms</strong>
+              </li>
+              <li class="performance-bar-row">
+                <span>Chart.js</span>
+                <span class="performance-track" aria-hidden="true"
+                  ><i style="--performance-share: 12.9%"></i
+                ></span>
+                <strong>1.8 ms</strong>
+              </li>
+              <li class="performance-bar-row">
+                <span>ApexCharts</span>
+                <span class="performance-track" aria-hidden="true"
+                  ><i style="--performance-share: 90.7%"></i
+                ></span>
+                <strong>12.7 ms</strong>
+              </li>
+            </ol>
+            <details class="performance-method">
+              <summary>How we measured</summary>
+              <p>
+                Median of five independent headless Chromium runs at 640 × 320 with animations off. Each run
+                warmed up three times, then measured 15 mounts; updates use 20 samples. Timings cover chart
+                construction and DOM updates, excluding browser paint and layout.
+              </p>
+              <p>
+                Compared: Orchid Charts 0.0.16, Chart.js 4.6.4, ECharts 6.1.0 (SVG renderer), and ApexCharts
+                8.10.2. At 500 points, median mount times were 2.1 ms, 3.7 ms, 2.0 ms, and 86.8 ms. Results
+                vary by device, data, and browser.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <!-- Trends and time -->
       <section id="gallery" class="showcase-group showcase-group-trends" aria-labelledby="trends-title">
         <header class="showcase-group-header">

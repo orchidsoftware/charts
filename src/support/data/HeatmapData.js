@@ -8,6 +8,12 @@ const MILLISECONDS_PER_SECOND = 1000;
 const MILLISECONDS_PER_DAY = 86_400_000;
 const UNIX_SECONDS_THRESHOLD = 100_000;
 
+const HEATMAP_DATA_KEYS = [
+  "start",
+  "end",
+  "points",
+];
+
 /**
  * Converts keyed heatmap values into sorted, date-addressable entries.
  *
@@ -16,15 +22,7 @@ const UNIX_SECONDS_THRESHOLD = 100_000;
  * @throws {TypeError} When bounds, dates, or values are invalid.
  */
 function normalizeHeatmapData(data = {}) {
-  validateObjectKeys(
-    data,
-    [
-      "start",
-      "end",
-      "points",
-    ],
-    "heatmap data",
-  );
+  validateObjectKeys(data, HEATMAP_DATA_KEYS, "heatmap data");
   const source = data.points;
 
   validateHeatmapPoints(source);
@@ -193,3 +191,15 @@ function validateHeatmapPoints(value) {
 }
 
 export { validateHeatmapPoints };
+
+/**
+ * Rejects unknown heatmap data keys before declarative nullish cleanup runs.
+ *
+ * @param {object} data - Raw heatmap data record.
+ * @returns {void} Recognized key sets pass unchanged.
+ */
+function validateHeatmapDataKeys(data) {
+  validateObjectKeys(data, HEATMAP_DATA_KEYS, "heatmap data");
+}
+
+export { HEATMAP_DATA_KEYS, validateHeatmapDataKeys };

@@ -4,6 +4,20 @@ import { isRecord, unknownKey } from "../Validation.js";
 import { normalizeDate } from "./Dates.js";
 import { validateObjectKeys, validateText } from "./InputValidation.js";
 
+const TIMESHEET_DATA_KEYS = [
+  "start",
+  "end",
+  "tasks",
+];
+
+const TIMESHEET_TASK_KEYS = [
+  "label",
+  "start",
+  "end",
+  "group",
+  "color",
+];
+
 /**
  * Assigns one encounter-ordered palette stream across grouped and ungrouped tasks.
  */
@@ -63,15 +77,7 @@ class TimesheetPalette {
  * @throws {TypeError} When tasks, dates, durations, or explicit bounds are invalid.
  */
 function normalizeTimesheetData(data = {}, colors = DEFAULT_COLORS) {
-  validateObjectKeys(
-    data,
-    [
-      "start",
-      "end",
-      "tasks",
-    ],
-    "timesheet data",
-  );
+  validateObjectKeys(data, TIMESHEET_DATA_KEYS, "timesheet data");
   if (!Array.isArray(data.tasks) || data.tasks.length === 0) {
     throw new TypeError("Timesheet data requires a non-empty tasks array");
   }
@@ -139,15 +145,7 @@ function validateTask(value) {
     throw new TypeError("task must be an object or positional task arguments");
   }
 
-  const allowed = new Set([
-    "label",
-    "start",
-    "end",
-    "group",
-    "color",
-  ]);
-
-  const unknown = unknownKey(value, allowed);
+  const unknown = unknownKey(value, TIMESHEET_TASK_KEYS);
 
   if (unknown) {
     throw new TypeError(`Unsupported task key: ${unknown}`);
@@ -160,3 +158,31 @@ function validateTask(value) {
 }
 
 export { validateTask };
+
+/**
+ * Rejects unknown timesheet keys and missing tasks before nullish cleanup runs.
+ *
+ * @param {object} data - Raw timesheet data record.
+ * @returns {void} Recognized task records pass unchanged.
+ */
+function validateTimesheetDataKeys(data) {
+  validateObjectKeys(data, TIMESHEET_DATA_KEYS, "timesheet data");
+
+  if (!Array.isArray(data.tasks) || data.tasks.length === 0) {
+    throw new TypeError("Timesheet data requires a non-empty tasks array");
+  }
+
+  for (const task of data.tasks) {
+    if (!isRecord(task)) {
+      continue;
+    }
+
+    const unknown = unknownKey(task, TIMESHEET_TASK_KEYS);
+
+    if (unknown) {
+      throw new TypeError(`Unsupported task key: ${unknown}`);
+    }
+  }
+}
+
+export { TIMESHEET_DATA_KEYS, TIMESHEET_TASK_KEYS, validateTimesheetDataKeys };

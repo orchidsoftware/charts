@@ -148,6 +148,7 @@ async function testBrowser(name, browserType, origin) {
     const expected = {
       definitionKeys: [
         "make",
+        "from",
       ],
       destroyed: true,
       display: "block",

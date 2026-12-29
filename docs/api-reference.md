@@ -24,10 +24,12 @@ import {
 import "@orchidsoftware/charts/style.css";
 ```
 
-Each definition exposes `make(parent)`, where `parent` is a CSS selector or an
-`Element`. Configuration methods return the same builder, and `render()` mounts
-the chart synchronously. The host and its chart/theme styles must be ready;
-see [Stylesheet readiness](./customization.md#stylesheet-readiness).
+Each definition exposes `make(parent)` for fluent authoring and
+`from(parent, config)` for [declarative configuration](./declarative-config.md),
+where `parent` is a CSS selector or an `Element`. Configuration methods return the
+same builder, and `render()` mounts the chart synchronously. The host and its
+chart/theme styles must be ready; see
+[Stylesheet readiness](./customization.md#stylesheet-readiness).
 
 ## Common Chart Methods
 

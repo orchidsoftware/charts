@@ -20,6 +20,7 @@ import {
 } from "./builders/CompositionBuilders.js";
 import { HeatmapChartBuilder, TimesheetChartBuilder } from "./builders/TemporalBuilders.js";
 import Chart from "./Chart.js";
+import { buildConfiguredChart } from "./ChartConfig.js";
 import {
   createCompositionModel,
   createHeatmapModel,
@@ -33,7 +34,7 @@ import {
  * @param {typeof LineChartBuilder} Builder - Type-specific fluent builder constructor.
  * @param {string} type - Immutable chart type.
  * @param {{createModel: (type: string, data: object, config: object) => object, render: (rendering: object) => void}} implementation - Family model and renderer functions.
- * @returns {Readonly<{make(parent: string | Element): object}>} Frozen public definition.
+ * @returns {Readonly<{make(parent: string | Element): object, from(parent: string | Element, config: object): object}>} Frozen public definition.
  */
 function chartDefinition(Builder, type, implementation) {
   if (typeof implementation?.createModel !== "function" || typeof implementation?.render !== "function") {
@@ -42,6 +43,12 @@ function chartDefinition(Builder, type, implementation) {
 
   const boundImplementation = Object.freeze({ ...implementation });
   const mount = (parent, options) => new Chart(parent, options, boundImplementation);
+
+  const runtime = Object.freeze({
+    Builder,
+    type,
+    mount,
+  });
 
   return Object.freeze({
     /**
@@ -52,6 +59,17 @@ function chartDefinition(Builder, type, implementation) {
      */
     make(parent) {
       return new Builder(parent, type, mount);
+    },
+
+    /**
+     * Builds and renders a chart from one declarative configuration object.
+     *
+     * @param {string | Element} parent - CSS selector or host element.
+     * @param {object} config - Family-specific configuration object.
+     * @returns {object} Mounted chart runtime instance.
+     */
+    from(parent, config) {
+      return buildConfiguredChart(runtime, parent, config);
     },
   });
 }

@@ -7,6 +7,7 @@ import {
   CHART_HEATMAP,
   CHART_TIMESHEET,
 } from "../support/Constants.js";
+import { prepareChartData } from "../support/data/ChartInput.js";
 import { measureParentWidth, resolveParent, svg } from "../support/Dom.js";
 import { withChartTypography } from "../support/presentation/ChartTypography.js";
 
@@ -193,12 +194,14 @@ export default class Chart {
   update(data) {
     this.#assertMounted();
 
-    const model = this.#implementation.createModel(this.#type, data, {
+    const prepared = prepareChartData(this.#type, data);
+
+    const model = this.#implementation.createModel(this.#type, prepared, {
       colors: this.#options.colors,
       maxSlices: this.#options.maxSlices,
     });
 
-    validateChartColors(this.#host, data);
+    validateChartColors(this.#host, prepared);
 
     const staged = this.#createElement();
     const dimensions = this.#renderInto(staged, model);

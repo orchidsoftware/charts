@@ -299,7 +299,7 @@ describe("named fluent chart definitions", () => {
       TimesheetChart,
     ]) {
       expect(Object.isFrozen(definition)).toBe(true);
-      expect(Object.keys(definition)).toEqual(["make"]);
+      expect(Object.keys(definition)).toEqual(["make", "from"]);
     }
   });
 

@@ -11,7 +11,7 @@ import {
 } from "../Constants.js";
 import { isBoolean, isChoice, isNonEmptyText, isNumberAtLeast, isOpacity, isRecord } from "../Validation.js";
 
-import { validateGradient } from "./Gradient.js";
+import { validateGradient, validateGradientKeys } from "./Gradient.js";
 import { requireFiniteNumber, validateObjectKeys } from "./InputValidation.js";
 
 const DEFAULT_POINT_RADIUS = 5;
@@ -47,6 +47,27 @@ const CARTESIAN_SERIES_TYPES = new Set([
   CHART_AXIS_MIXED,
   CHART_BUBBLE,
 ]);
+
+const SERIES_DATA_KEYS = [
+  "labels",
+  "datasets",
+];
+
+const CARTESIAN_DATA_KEYS = [
+  ...SERIES_DATA_KEYS,
+  "markers",
+  "regions",
+];
+
+const POINT_KEYS = [
+  "x",
+  "y",
+];
+
+const BUBBLE_POINT_KEYS = [
+  ...POINT_KEYS,
+  "r",
+];
 
 /**
  * Creates one normalized series while retaining local presentation.
@@ -137,21 +158,7 @@ function normalizeDatasets(data, colors = DEFAULT_COLORS, type) {
  * @returns {void} Exhaustive public records pass unchanged.
  */
 function validateSeriesScene(type, data) {
-  if (!isRecord(data)) {
-    throw new TypeError("Chart data must be an object");
-  }
-
-  const allowed = CARTESIAN_SERIES_TYPES.has(type)
-    ? [
-        "labels",
-        "datasets",
-        "markers",
-        "regions",
-      ]
-    : [
-        "labels",
-        "datasets",
-      ];
+  const allowed = CARTESIAN_SERIES_TYPES.has(type) ? CARTESIAN_DATA_KEYS : SERIES_DATA_KEYS;
 
   validateObjectKeys(data, allowed, "chart data");
 }
@@ -440,4 +447,106 @@ function validateNonNegativeData(type, datasets) {
   }
 }
 
-export { normalizePoint, normalizeDatasets, validateSeriesScene, validateChartData };
+/**
+ * Rejects unknown series, dataset, point, and gradient keys before cleanup.
+ *
+ * @param {string} type - Immutable chart family.
+ * @param {object} data - Raw caller-controlled series scene.
+ * @returns {void} Recognized key sets pass unchanged.
+ */
+function validateSeriesDataKeys(type, data) {
+  const allowed = CARTESIAN_SERIES_TYPES.has(type) ? CARTESIAN_DATA_KEYS : SERIES_DATA_KEYS;
+
+  validateObjectKeys(data, allowed, "chart data");
+
+  if (!Array.isArray(data.datasets)) {
+    return;
+  }
+
+  for (const dataset of data.datasets) {
+    validateDatasetKeys(dataset, type);
+  }
+}
+
+/**
+ * Rejects unknown keys inside one dataset without validating its values.
+ *
+ * @param {unknown} dataset - Candidate dataset record.
+ * @param {string} type - Owning chart type.
+ * @returns {void} Supported dataset records pass unchanged.
+ */
+function validateDatasetKeys(dataset, type) {
+  if (!isRecord(dataset)) {
+    return;
+  }
+
+  const subtype = type === CHART_AXIS_MIXED ? dataset.chartType : type;
+
+  if (
+    type === CHART_AXIS_MIXED &&
+    !isChoice(subtype, [
+      CHART_LINE,
+      CHART_BAR,
+      CHART_SCATTER,
+    ])
+  ) {
+    return;
+  }
+
+  const localKeys = datasetKeysFor(subtype);
+
+  const allowed =
+    type === CHART_AXIS_MIXED
+      ? [
+          ...localKeys,
+          "chartType",
+        ]
+      : localKeys;
+
+  validateObjectKeys(dataset, allowed, "dataset");
+  validateDatasetNestedKeys(dataset, subtype);
+}
+
+/**
+ * Rejects unknown keys in gradients and coordinate point records.
+ *
+ * @param {object} dataset - Dataset with recognized keys.
+ * @param {string} subtype - Concrete dataset mark type.
+ * @returns {void} Known nested records pass unchanged.
+ */
+function validateDatasetNestedKeys(dataset, subtype) {
+  validateGradientKeys(dataset.gradient);
+
+  if (
+    !isChoice(subtype, [
+      CHART_SCATTER,
+      CHART_BUBBLE,
+    ]) ||
+    !Array.isArray(dataset.values)
+  ) {
+    return;
+  }
+
+  const pointKeys = subtype === CHART_BUBBLE ? BUBBLE_POINT_KEYS : POINT_KEYS;
+
+  for (const point of dataset.values) {
+    if (isRecord(point)) {
+      validateObjectKeys(point, pointKeys, `${subtype} point`);
+    }
+  }
+}
+
+export {
+  BUBBLE_POINT_KEYS,
+  CARTESIAN_DATA_KEYS,
+  DATASET_BAR_KEYS,
+  DATASET_BASE_KEYS,
+  DATASET_LINE_KEYS,
+  POINT_KEYS,
+  SERIES_DATA_KEYS,
+  normalizePoint,
+  normalizeDatasets,
+  validateSeriesScene,
+  validateChartData,
+  validateSeriesDataKeys,
+};

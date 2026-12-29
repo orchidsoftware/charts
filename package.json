@@ -42,8 +42,7 @@
     "src/styles.css",
     "CHANGELOG.md",
     "README.md",
-    "LICENSE",
-    "NOTICE"
+    "LICENSE"
   ],
   "scripts": {
     "dev": "vite --open /demo/",

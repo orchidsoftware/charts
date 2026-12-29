@@ -208,8 +208,6 @@ function normalizeCartesianSource(data) {
   };
 }
 
-export { normalizeCartesianSource };
-
 /**
  * Tests a supported annotation line style.
  *
@@ -234,4 +232,46 @@ function isLabelPosition(value) {
   ]);
 }
 
-export { isValidDash, isLineStyle, isLabelPosition };
+/**
+ * Rejects malformed annotation collections and unknown keys before cleanup.
+ *
+ * @param {object} data - Raw Cartesian data with optional annotations.
+ * @returns {void} Recognized annotation collections pass unchanged.
+ */
+function validateAnnotationKeys(data) {
+  validateAnnotationCollectionKeys(data.markers, {
+    field: "markers",
+    keys: MARKER_KEYS,
+    concept: "marker",
+  });
+  validateAnnotationCollectionKeys(data.regions, {
+    field: "regions",
+    keys: REGION_KEYS,
+    concept: "region",
+  });
+}
+
+/**
+ * Checks one optional annotation collection for shape and key mistakes.
+ *
+ * @param {unknown} collection - Raw annotation collection.
+ * @param {{field: string, keys: string[], concept: string}} description - Public collection names and supported keys.
+ * @returns {void} Nullish, absent, and recognized collections pass unchanged.
+ */
+function validateAnnotationCollectionKeys(collection, { field, keys, concept }) {
+  if (collection === null || collection === undefined) {
+    return;
+  }
+
+  if (!Array.isArray(collection)) {
+    throw new TypeError(`${field} must be an array`);
+  }
+
+  for (const annotation of collection) {
+    if (isRecord(annotation)) {
+      validateObjectKeys(annotation, keys, concept);
+    }
+  }
+}
+
+export { isValidDash, isLineStyle, isLabelPosition, normalizeCartesianSource, validateAnnotationKeys };

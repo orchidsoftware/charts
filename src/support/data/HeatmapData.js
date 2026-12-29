@@ -193,3 +193,23 @@ function validateHeatmapPoints(value) {
 }
 
 export { validateHeatmapPoints };
+
+/**
+ * Rejects unknown heatmap data keys before declarative nullish cleanup runs.
+ *
+ * @param {object} data - Raw heatmap data record.
+ * @returns {void} Recognized key sets pass unchanged.
+ */
+function validateHeatmapDataKeys(data) {
+  validateObjectKeys(
+    data,
+    [
+      "start",
+      "end",
+      "points",
+    ],
+    "heatmap data",
+  );
+}
+
+export { validateHeatmapDataKeys };

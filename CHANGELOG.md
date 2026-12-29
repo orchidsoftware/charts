@@ -4,6 +4,17 @@ All notable changes to Orchid Charts are documented in this file. The format fol
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- Add `from(parent, config)` to all twelve chart definitions so charts can be rendered from plain configuration objects instead of long fluent chains. Optional `null` and `undefined` fields are ignored while unsupported keys are still rejected, and `update(data)` applies the same cleanup and validation.
+- Add family-specific declarative configuration types, nullable input types for datasets and annotations, and comprehensive configuration documentation.
+
+### Changed
+
+- Raise the single-chart gzip budget from 25 kB to 26.5 kB to account for declarative configuration validation.
+
 ## 0.0.15 - 2026-12-29
 
 ### Security

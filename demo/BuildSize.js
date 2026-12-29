@@ -1,6 +1,6 @@
 export default {
-  aggregateGzipBytes: 34_042,
-  aggregateRawBytes: 114_749,
-  gzipBytes: 24_600,
-  rawBytes: 80_737,
+  aggregateGzipBytes: 35_473,
+  aggregateRawBytes: 119_902,
+  gzipBytes: 26_079,
+  rawBytes: 85_902,
 };

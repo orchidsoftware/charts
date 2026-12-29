@@ -12,6 +12,8 @@ You will install the package and render a useful line chart in a few minutes.
   and understand the three-step API.
 - [Customization](./customization.md) — change colors, size, layout, labels,
   tooltips, and annotations.
+- [Declarative configuration](./declarative-config.md) — render and update charts
+  from a configuration object.
 - [Updates and interaction](./updates-and-interaction.md) — update data, react
   to selections, inspect points, and clean up.
 - [Exporting SVG](./exporting.md) — serialize or download the current chart.

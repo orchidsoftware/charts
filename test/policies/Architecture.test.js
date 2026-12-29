@@ -46,7 +46,7 @@ describe("architecture fitness functions", () => {
     expect(Object.keys(publicApi)).toEqual(names);
     for (const [name, definition] of Object.entries(publicApi)) {
       expect(Object.isFrozen(definition), name).toBe(true);
-      expect(Object.keys(definition), name).toEqual(["make"]);
+      expect(Object.keys(definition), name).toEqual(["make", "from"]);
     }
   });
 

@@ -139,6 +139,178 @@ export interface TimesheetData {
   tasks: readonly TimesheetTaskInput[];
 }
 
+type NullableFields<T> = {
+  [K in keyof T]?: T[K] | null;
+};
+type NullableRequiredFields<T, K extends keyof T> = NullableFields<Omit<T, K>> & Pick<T, K>;
+
+export interface DeclarativeGradientOptions {
+  fromOpacity?: number | null;
+  toOpacity?: number | null;
+}
+export interface DeclarativeAxisOptions {
+  position?: "left" | "right" | null;
+  formatValue?: AxisValueFormatter | null;
+}
+export interface DeclarativeSeriesTooltipOptions {
+  formatLabel?: LabelFormatter | null;
+  formatValue?: DatasetValueFormatter | null;
+}
+export interface DeclarativeHeatmapTooltipOptions {
+  formatDate?: DateFormatter | null;
+  formatValue?: ChartValueFormatter | null;
+}
+export interface DeclarativeTimesheetTooltipOptions {
+  formatDate?: DateFormatter | null;
+  formatDuration?: DurationFormatter | null;
+}
+
+export type DeclarativeMarkerInput = NullableRequiredFields<MarkerInput, "label" | "value">;
+export type DeclarativeRegionInput = NullableRequiredFields<RegionInput, "label" | "range">;
+export type DeclarativeTimesheetTaskInput = NullableRequiredFields<
+  TimesheetTaskInput,
+  "label" | "start" | "end"
+>;
+
+export type DeclarativeNumericDatasetInput = NullableRequiredFields<DatasetInput<number>, "values">;
+export type DeclarativeBarDatasetInput = NullableRequiredFields<BarDatasetInput, "values">;
+export type DeclarativeScatterDatasetInput = NullableRequiredFields<ScatterDatasetInput, "values">;
+export type DeclarativeBubbleDatasetInput = NullableRequiredFields<BubbleDatasetInput, "values">;
+export type DeclarativeLineDatasetInput = Omit<
+  NullableRequiredFields<LineDatasetInput, "values">,
+  "gradient"
+> & {
+  gradient?: boolean | DeclarativeGradientOptions | null;
+};
+export type DeclarativeMixedDatasetInput =
+  | (DeclarativeLineDatasetInput & { chartType: "line" })
+  | (DeclarativeBarDatasetInput & { chartType: "bar" })
+  | (DeclarativeScatterDatasetInput & { chartType: "scatter" });
+
+export interface DeclarativeSeriesData<TDataset> {
+  labels?: readonly string[] | null;
+  datasets: readonly TDataset[];
+}
+export interface DeclarativeCartesianSeriesData<TDataset> extends DeclarativeSeriesData<TDataset> {
+  markers?: readonly DeclarativeMarkerInput[] | null;
+  regions?: readonly DeclarativeRegionInput[] | null;
+}
+export type HeatmapDate = Date | string | number;
+export interface DeclarativeHeatmapData {
+  start?: HeatmapDate | null;
+  end?: HeatmapDate | null;
+  points: Readonly<Record<string | number, number | null | undefined>>;
+}
+export interface DeclarativeTimesheetData {
+  start?: TimesheetDate | null;
+  end?: TimesheetDate | null;
+  tasks: readonly DeclarativeTimesheetTaskInput[];
+}
+
+interface DeclarativeBaseOptions<TSelection extends ChartSelection> {
+  title?: string | null;
+  description?: string | null;
+  ariaLabel?: string | null;
+  width?: number | null;
+  colors?: readonly string[] | null;
+  onSelect?: ((selection: TSelection | undefined) => void) | null;
+}
+interface DeclarativeCommonOptions<
+  TSelection extends ChartSelection,
+> extends DeclarativeBaseOptions<TSelection> {
+  height?: number | null;
+}
+interface DeclarativeSeriesOptions<
+  TSelection extends ChartSelection,
+> extends DeclarativeCommonOptions<TSelection> {
+  legend?: boolean | null;
+  tooltip?: boolean | DeclarativeSeriesTooltipOptions | null;
+  formatLabel?: LabelFormatter | null;
+  formatValue?: ChartValueFormatter | null;
+}
+interface DeclarativeCartesianOptions<
+  TSelection extends ChartSelection,
+> extends DeclarativeSeriesOptions<TSelection> {
+  axes?: boolean | null;
+  grid?: boolean | null;
+  valueLabels?: boolean | null;
+  frameless?: boolean | null;
+  yAxis?: DeclarativeAxisOptions | null;
+}
+
+export interface DeclarativeLineChartConfig extends DeclarativeCartesianOptions<SeriesSelection> {
+  smooth?: boolean | null;
+  dots?: boolean | null;
+  dotSize?: number | null;
+  line?: boolean | null;
+  area?: boolean | null;
+  gradient?: boolean | DeclarativeGradientOptions | null;
+  strokeWidth?: number | null;
+  data: DeclarativeCartesianSeriesData<DeclarativeLineDatasetInput>;
+}
+export interface DeclarativeBarChartConfig extends DeclarativeCartesianOptions<SeriesSelection> {
+  horizontal?: boolean | null;
+  stacked?: boolean | null;
+  radius?: number | null;
+  data: DeclarativeCartesianSeriesData<DeclarativeBarDatasetInput>;
+}
+export interface DeclarativeScatterChartConfig extends DeclarativeCartesianOptions<SeriesSelection> {
+  dots?: boolean | null;
+  data: DeclarativeCartesianSeriesData<DeclarativeScatterDatasetInput>;
+}
+export interface DeclarativeBubbleChartConfig extends DeclarativeCartesianOptions<SeriesSelection> {
+  dots?: boolean | null;
+  data: DeclarativeCartesianSeriesData<DeclarativeBubbleDatasetInput>;
+}
+export interface DeclarativeMixedChartConfig extends DeclarativeCartesianOptions<SeriesSelection> {
+  gradient?: boolean | DeclarativeGradientOptions | null;
+  data: DeclarativeCartesianSeriesData<DeclarativeMixedDatasetInput>;
+}
+
+interface DeclarativeSectorOptions extends DeclarativeSeriesOptions<CompositionSelection> {
+  maxSlices?: number | null;
+  startAngle?: number | null;
+  padAngle?: number | null;
+  cornerRadius?: number | null;
+}
+export interface DeclarativePieChartConfig extends DeclarativeSectorOptions {
+  data: DeclarativeSeriesData<DeclarativeNumericDatasetInput>;
+}
+export interface DeclarativeDonutChartConfig extends DeclarativeSectorOptions {
+  data: DeclarativeSeriesData<DeclarativeNumericDatasetInput>;
+}
+export interface DeclarativePercentageChartConfig extends DeclarativeSeriesOptions<CompositionSelection> {
+  maxSlices?: number | null;
+  radius?: number | null;
+  data: DeclarativeSeriesData<DeclarativeNumericDatasetInput>;
+}
+export interface DeclarativeRadarChartConfig extends DeclarativeSeriesOptions<SeriesSelection> {
+  strokeWidth?: number | null;
+  data: DeclarativeSeriesData<DeclarativeNumericDatasetInput>;
+}
+export interface DeclarativePolarAreaChartConfig extends DeclarativeSeriesOptions<CompositionSelection> {
+  padAngle?: number | null;
+  cornerRadius?: number | null;
+  data: DeclarativeSeriesData<DeclarativeNumericDatasetInput>;
+}
+export interface DeclarativeHeatmapChartConfig extends DeclarativeBaseOptions<HeatmapSelection> {
+  countLabel?: string | null;
+  radius?: number | null;
+  tooltip?: boolean | DeclarativeHeatmapTooltipOptions | null;
+  data: DeclarativeHeatmapData;
+}
+export interface DeclarativeTimesheetChartConfig extends DeclarativeCommonOptions<TimesheetSelection> {
+  radius?: number | null;
+  axes?: boolean | null;
+  grid?: boolean | null;
+  valueLabels?: boolean | null;
+  formatDate?: DateFormatter | null;
+  formatDuration?: DurationFormatter | null;
+  formatTick?: DateFormatter | null;
+  tooltip?: boolean | DeclarativeTimesheetTooltipOptions | null;
+  data: DeclarativeTimesheetData;
+}
+
 export interface SeriesPointSnapshot {
   readonly index: number;
   readonly label: string | number;
@@ -221,6 +393,9 @@ export interface Chart<TData, TPoint extends ChartPoint> {
 }
 export interface ChartDefinition<TBuilder> {
   make(parent: string | Element): TBuilder;
+}
+export interface DeclarativeChartDefinition<TConfig, TData, TPoint extends ChartPoint> {
+  from(parent: string | Element, config: TConfig): Chart<TData, TPoint>;
 }
 
 export interface DatasetBuilder {
@@ -480,15 +655,95 @@ export interface TimesheetChartBuilder extends CommonChartBuilder<
   render(): Chart<TimesheetData, TimesheetPointSnapshot>;
 }
 
-export declare const LineChart: Readonly<ChartDefinition<LineChartBuilder>>;
-export declare const BarChart: Readonly<ChartDefinition<BarChartBuilder>>;
-export declare const ScatterChart: Readonly<ChartDefinition<ScatterChartBuilder>>;
-export declare const MixedChart: Readonly<ChartDefinition<MixedChartBuilder>>;
-export declare const BubbleChart: Readonly<ChartDefinition<BubbleChartBuilder>>;
-export declare const PieChart: Readonly<ChartDefinition<PieChartBuilder>>;
-export declare const DonutChart: Readonly<ChartDefinition<DonutChartBuilder>>;
-export declare const PercentageChart: Readonly<ChartDefinition<PercentageChartBuilder>>;
-export declare const RadarChart: Readonly<ChartDefinition<RadarChartBuilder>>;
-export declare const PolarAreaChart: Readonly<ChartDefinition<PolarAreaChartBuilder>>;
-export declare const HeatmapChart: Readonly<ChartDefinition<HeatmapChartBuilder>>;
-export declare const TimesheetChart: Readonly<ChartDefinition<TimesheetChartBuilder>>;
+export declare const LineChart: Readonly<
+  ChartDefinition<LineChartBuilder> &
+    DeclarativeChartDefinition<
+      DeclarativeLineChartConfig,
+      DeclarativeCartesianSeriesData<DeclarativeLineDatasetInput>,
+      SeriesPointSnapshot
+    >
+>;
+export declare const BarChart: Readonly<
+  ChartDefinition<BarChartBuilder> &
+    DeclarativeChartDefinition<
+      DeclarativeBarChartConfig,
+      DeclarativeCartesianSeriesData<DeclarativeBarDatasetInput>,
+      SeriesPointSnapshot
+    >
+>;
+export declare const ScatterChart: Readonly<
+  ChartDefinition<ScatterChartBuilder> &
+    DeclarativeChartDefinition<
+      DeclarativeScatterChartConfig,
+      DeclarativeCartesianSeriesData<DeclarativeScatterDatasetInput>,
+      SeriesMarkSnapshot
+    >
+>;
+export declare const MixedChart: Readonly<
+  ChartDefinition<MixedChartBuilder> &
+    DeclarativeChartDefinition<
+      DeclarativeMixedChartConfig,
+      DeclarativeCartesianSeriesData<DeclarativeMixedDatasetInput>,
+      SeriesMarkSnapshot
+    >
+>;
+export declare const BubbleChart: Readonly<
+  ChartDefinition<BubbleChartBuilder> &
+    DeclarativeChartDefinition<
+      DeclarativeBubbleChartConfig,
+      DeclarativeCartesianSeriesData<DeclarativeBubbleDatasetInput>,
+      SeriesMarkSnapshot
+    >
+>;
+export declare const PieChart: Readonly<
+  ChartDefinition<PieChartBuilder> &
+    DeclarativeChartDefinition<
+      DeclarativePieChartConfig,
+      DeclarativeSeriesData<DeclarativeNumericDatasetInput>,
+      SeriesPointSnapshot
+    >
+>;
+export declare const DonutChart: Readonly<
+  ChartDefinition<DonutChartBuilder> &
+    DeclarativeChartDefinition<
+      DeclarativeDonutChartConfig,
+      DeclarativeSeriesData<DeclarativeNumericDatasetInput>,
+      SeriesPointSnapshot
+    >
+>;
+export declare const PercentageChart: Readonly<
+  ChartDefinition<PercentageChartBuilder> &
+    DeclarativeChartDefinition<
+      DeclarativePercentageChartConfig,
+      DeclarativeSeriesData<DeclarativeNumericDatasetInput>,
+      SeriesPointSnapshot
+    >
+>;
+export declare const RadarChart: Readonly<
+  ChartDefinition<RadarChartBuilder> &
+    DeclarativeChartDefinition<
+      DeclarativeRadarChartConfig,
+      DeclarativeSeriesData<DeclarativeNumericDatasetInput>,
+      SeriesPointSnapshot
+    >
+>;
+export declare const PolarAreaChart: Readonly<
+  ChartDefinition<PolarAreaChartBuilder> &
+    DeclarativeChartDefinition<
+      DeclarativePolarAreaChartConfig,
+      DeclarativeSeriesData<DeclarativeNumericDatasetInput>,
+      SeriesPointSnapshot
+    >
+>;
+export declare const HeatmapChart: Readonly<
+  ChartDefinition<HeatmapChartBuilder> &
+    DeclarativeChartDefinition<DeclarativeHeatmapChartConfig, DeclarativeHeatmapData, HeatmapPointSnapshot>
+>;
+export declare const TimesheetChart: Readonly<
+  ChartDefinition<TimesheetChartBuilder> &
+    DeclarativeChartDefinition<
+      DeclarativeTimesheetChartConfig,
+      DeclarativeTimesheetData,
+      TimesheetPointSnapshot
+    >
+>;

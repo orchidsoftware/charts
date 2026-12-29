@@ -160,3 +160,47 @@ function validateTask(value) {
 }
 
 export { validateTask };
+
+/**
+ * Rejects unknown timesheet keys and missing tasks before nullish cleanup runs.
+ *
+ * @param {object} data - Raw timesheet data record.
+ * @returns {void} Recognized task records pass unchanged.
+ */
+function validateTimesheetDataKeys(data) {
+  validateObjectKeys(
+    data,
+    [
+      "start",
+      "end",
+      "tasks",
+    ],
+    "timesheet data",
+  );
+
+  if (!Array.isArray(data.tasks) || data.tasks.length === 0) {
+    throw new TypeError("Timesheet data requires a non-empty tasks array");
+  }
+
+  const allowed = new Set([
+    "label",
+    "start",
+    "end",
+    "group",
+    "color",
+  ]);
+
+  for (const task of data.tasks) {
+    if (!isRecord(task)) {
+      continue;
+    }
+
+    const unknown = unknownKey(task, allowed);
+
+    if (unknown) {
+      throw new TypeError(`Unsupported task key: ${unknown}`);
+    }
+  }
+}
+
+export { validateTimesheetDataKeys };

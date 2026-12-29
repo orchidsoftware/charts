@@ -9,6 +9,7 @@ const stylesheet = new URL("../demo/docs.css", import.meta.url);
 const guideNames = [
   "getting-started",
   "customization",
+  "declarative-config",
   "frameworks",
   "updates-and-interaction",
   "large-data",

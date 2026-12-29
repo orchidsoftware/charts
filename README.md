@@ -36,6 +36,12 @@ The chart follows its container's width. Keep the returned instance to update it
 data with `update()`, download an SVG with `download()`, and release resources
 with `destroy()` when the view is removed.
 
+Charts can also be rendered from a single configuration object with
+`LineChart.from("#revenue", config)`. Optional `null` values are ignored, which
+makes the API convenient for payloads assembled in PHP or JSON. See
+[Declarative configuration](https://charts.orchid.software/docs/declarative-config.html)
+for the full guide.
+
 ## Use it in your product
 
 Twelve chart types share the same lifecycle, from line and bar charts to calendar

@@ -123,5 +123,6 @@ When loading CSS separately, wait for it before rendering. See
 ## Where to Go Next
 
 - Explore [line charts](./line.md) for trends or [bar charts](./bar.md) for comparisons.
+- Pass chart configuration as an object with [Declarative configuration](./declarative-config.md).
 - Make it fit your interface in [Customization](./customization.md).
 - Connect it to changing data in [Updates and interaction](./updates-and-interaction.md).

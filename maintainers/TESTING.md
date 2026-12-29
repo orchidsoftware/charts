@@ -71,8 +71,8 @@ The local `orchid-charts/max-test-lines` rule recognizes imported Vitest and
 `node:test` callbacks, aliases and chained modifiers such as `it.each` and
 `it.skipIf(...).each`. Its behavior is exercised with ESLint RuleTester in the
 native Node gate. Vitest-specific rules are not applied to `node:test` files.
-The ESLint plugins use an isolated TypeScript 5.9 API dependency; the package's
-TypeScript 7 compiler and all three declaration checks remain in place.
+The ESLint plugins and package compiler share TypeScript 6.0.3, and all three
+declaration checks remain in place.
 
 Do not shorten a test by hiding its assertions inside a generic assertion
 framework. Extract repetitive event mechanics or expensive fixture construction;

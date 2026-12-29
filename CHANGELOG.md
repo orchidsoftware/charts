@@ -12,9 +12,9 @@ All notable changes to Orchid Charts are documented in this file. The format fol
 
 ### Changed
 
-- Replace the incompatible Recess ordering configuration with Clean Order 10 and Stylelint Order 8; CSS declarations keep their grouped order.
-- Update ESLint Import X, ESLint JSDoc, and Sass, enforce strict peer dependency resolution, and wait seven days before resolving newly published packages during installs.
-- Use TypeScript 6.0.3 across the lint toolchain and keep Sass on the 1.x line accepted by Vite; TypeScript 7 and Sass 2 fall outside the peer ranges of current dependencies.
+- Replace the incompatible Recess ordering configuration with Clean Order 10 and Stylelint Order 9; CSS declarations keep their grouped order.
+- Update ESLint Import X, ESLint JSDoc, Globals, Sass, and Vite within their compatible ranges, enforce strict peer dependency resolution, and wait seven days before resolving newly published packages during installs.
+- Use TypeScript 6.0.3 across the lint toolchain because current `@typescript-eslint` and SonarJS packages require TypeScript below 6.1, and their TypeScript integrations are not compatible with TypeScript 7 yet. Keep Sass on the 1.x line because Vite 8 accepts `^1.70.0`; Sass 2 is outside that peer range.
 
 ## 0.0.14 - 2026-11-09
 

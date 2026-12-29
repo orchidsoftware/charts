@@ -130,11 +130,20 @@ mandatory quality checks, including an audit of all production and development
 dependencies at every severity. CI also inspects the package archive.
 
 Installs use strict peer dependency resolution and wait seven days before
-resolving newly published packages from `.npmrc`.
+resolving newly published packages from `.npmrc`. A peer conflict is treated as
+an installation error rather than resolved into an untested dependency tree.
+The seven-day delay limits exposure to freshly published breakage and
+supply-chain compromises; packages inside the window become eligible on a later
+dependency refresh instead of bypassing the policy.
+
 The development toolchain shares TypeScript 6.0.3 because current
-`@typescript-eslint` packages require TypeScript below 6.1 and SonarJS below 6.1.
-Sass stays on the 1.x line because Vite 8 declares a peer range below 2.
-Revisit both versions when those peer ranges accept TypeScript 7 and Sass 2.
+`@typescript-eslint` packages require TypeScript below 6.1 and SonarJS below
+6.1. TypeScript 7 can type-check the sources, but ESLint fails against its API
+in the current integration packages, so wait until they declare and implement
+support. Sass stays on the 1.x line because Vite 8 declares `sass: ^1.70.0`;
+Sass 2 is outside that peer range. Revisit both versions when their upstream
+ranges and implementations accept them.
+
 The `minimatch` override keeps every consumer on the patched 11.x line while
 `eslint-plugin-import-x` also accepts older vulnerable lines; the full lint and
 package checks exercise that override.

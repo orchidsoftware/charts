@@ -53,13 +53,11 @@ function isBoolean(value) {
  * Finds the first key outside an allowed collection.
  *
  * @param {object} value - Record to inspect.
- * @param {Set<string>|string[]} allowed - Allowed keys.
+ * @param {string[]} allowed - Allowed keys.
  * @returns {string|undefined} First unknown key, when present.
  */
 function unknownKey(value, allowed) {
-  const names = allowed instanceof Set ? allowed : new Set(allowed);
-
-  return Object.keys(value).find((key) => !names.has(key));
+  return Object.keys(value).find((key) => !allowed.includes(key));
 }
 
 /**

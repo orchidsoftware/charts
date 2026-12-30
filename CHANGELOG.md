@@ -9,6 +9,7 @@ All notable changes to Orchid Charts are documented in this file. The format fol
 ### Changed
 
 - Showcase measured render and update times against Chart.js, ECharts, and ApexCharts on the demo homepage.
+- Place the homepage performance comparison after the interactive demo and before the closing note.
 
 ## 0.0.16 - 2026-12-29
 

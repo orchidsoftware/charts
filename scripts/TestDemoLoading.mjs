@@ -4,6 +4,36 @@ import { setTimeout as delay } from "node:timers/promises";
 import { chromium, webkit } from "playwright";
 import { preview } from "vite";
 
+async function stallThirdPartyModule(page, url) {
+  const { promise: gate, resolve: release } = Promise.withResolvers();
+  let hasFinished = false;
+
+  await page.route(url, async (route) => {
+    const response = await route.fetch();
+    const source = await response.text();
+    const body = source.replace("</body>", '<script type="module" src="/slow-analytics.js"></script></body>');
+
+    await route.fulfill({
+      response,
+      body,
+    });
+  });
+
+  await page.route("**/slow-analytics.js", async (route) => {
+    await gate;
+    hasFinished = true;
+    await route.fulfill({
+      contentType: "text/javascript",
+      body: "export {};",
+    });
+  });
+
+  return {
+    release,
+    isFinished: () => hasFinished,
+  };
+}
+
 async function verifyDemoLoading(engine, url) {
   const browser = await engine.launch();
   try {
@@ -21,10 +51,15 @@ async function verifyDemoLoading(engine, url) {
       await delay(1500);
       await route.continue();
     });
-    await page.goto(url);
+    const slowScript = await stallThirdPartyModule(page, url);
+    await page.goto(url, { waitUntil: "commit" });
+    await page.locator("svg.orchid-charts-chart").first().waitFor({ timeout: 4000 });
+    assert.equal(slowScript.isFinished(), false, `${engine.name()}: mounted before third-party script`);
     assert.deepEqual(errors, [], `${engine.name()}: cold-load errors`);
     assert.equal(await page.locator("svg.orchid-charts-chart").count(), 23);
     assert.equal(await page.locator("#hero-revenue .orchid-charts-line").count(), 2);
+    slowScript.release();
+    await page.waitForLoadState("load");
 
     const line = page.locator("#your-chart .orchid-charts-line");
     const before = await line.getAttribute("d");
@@ -37,7 +72,9 @@ async function verifyDemoLoading(engine, url) {
     await page.reload();
     assert.deepEqual(errors, [], `${engine.name()}: reload errors`);
     assert.equal(await page.locator("svg.orchid-charts-chart").count(), 23);
-    console.log(`${engine.name()}: delayed CSS, all 23 charts, data update, and reload passed`);
+    console.log(
+      `${engine.name()}: delayed CSS, stalled third-party script, all 23 charts, data update, and reload passed`,
+    );
   } finally {
     await browser.close();
   }

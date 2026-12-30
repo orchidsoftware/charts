@@ -175,12 +175,38 @@ function mountDemo() {
 function startDemo() {
   // WebKit can execute the module before the linked CSS has loaded.
   // Chart validation needs its color variables and layout to be available.
-  if (document.readyState === "complete") {
+  // Wait for local stylesheets rather than window load, which also waits for
+  // third-party scripts. Window load remains a fallback for a stylesheet that
+  // failed before this module ran.
+  const pending = [
+    ...document.querySelectorAll('link[rel="stylesheet"]'),
+  ].filter((link) => !link.sheet);
+
+  const mount = () => {
+    window.removeEventListener("load", mount);
+    mountDemo();
+  };
+
+  if (pending.length === 0) {
     mountDemo();
     return;
   }
 
-  window.addEventListener("load", mountDemo, { once: true });
+  let remaining = pending.length;
+  const settle = () => {
+    remaining -= 1;
+
+    if (remaining === 0) {
+      mount();
+    }
+  };
+
+  for (const link of pending) {
+    link.addEventListener("load", settle, { once: true });
+    link.addEventListener("error", settle, { once: true });
+  }
+
+  window.addEventListener("load", mount, { once: true });
 }
 
 startDemo();

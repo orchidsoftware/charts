@@ -43,10 +43,11 @@ cleanup. `npm run test:dist` compiles a clean consumer of the actual npm archive
 including the CSS import, in Bundler, Node16, and NodeNext modes.
 
 `npm run test:demo-loading` builds and serves the production demo, then opens it
-in mobile Chromium and WebKit with delayed CSS. It verifies all 23 charts, data
-editing, and a normal reload. This catches WebKit executing the module before
-the stylesheet has supplied the chart color variables. CI runs it with the
-compatibility gate.
+in mobile Chromium and WebKit with delayed CSS and a stalled third-party module
+script. It verifies that all 23 charts mount before that script finishes, along
+with data editing and a normal reload. This catches WebKit executing the module
+before the stylesheet has supplied the chart color variables and the demo
+waiting on unrelated resources. CI runs it with the compatibility gate.
 
 ## Readability enforced by ESLint
 

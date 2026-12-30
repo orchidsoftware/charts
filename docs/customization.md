@@ -106,13 +106,43 @@ the JavaScript module does not guarantee that a separately loaded stylesheet is
 ready; this ordering can leave CSS color variables unresolved in WebKit on a
 cold page load.
 
-For an initial page load, render after the window's `load` event, or immediately
-if `document.readyState` is already `"complete"`. `DOMContentLoaded` alone does
-not guarantee stylesheet readiness. The page `load` event also waits for other
-resources. For dynamically loaded themes, use the stylesheet's `load`/`error`
-events or the framework's asset-loading lifecycle instead. Handle a failed
-stylesheet request in the application; after the styles are ready, retry
-`render()` or `update()`.
+For an initial page load, wait for the page's stylesheet links instead of the
+window's `load` event. A link's `sheet` property is available once its CSS and
+imported stylesheets are ready, so waiting for only those links keeps unrelated
+third-party scripts from delaying the chart. `DOMContentLoaded` alone does not
+guarantee stylesheet readiness.
+
+```js
+function whenStylesheetsAreReady(render) {
+  const pending = [...document.querySelectorAll('link[rel="stylesheet"]')].filter(
+    (link) => !link.sheet,
+  );
+
+  if (pending.length === 0) {
+    render();
+    return;
+  }
+
+  Promise.all(
+    pending.map(
+      (link) =>
+        new Promise((resolve) => {
+          link.addEventListener("load", resolve, { once: true });
+          link.addEventListener("error", resolve, { once: true });
+        }),
+    ),
+  ).then(render);
+}
+
+whenStylesheetsAreReady(() => {
+  LineChart.make("#revenue").dataset("Revenue", [42, 48, 57]).render();
+});
+```
+
+For dynamically loaded themes, use the stylesheet's `load`/`error` events or
+the framework's asset-loading lifecycle instead. Handle a failed stylesheet
+request in the application; after the styles are ready, retry `render()` or
+`update()`.
 
 ## Match the Surrounding Interface
 

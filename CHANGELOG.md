@@ -6,6 +6,10 @@ All notable changes to Orchid Charts are documented in this file. The format fol
 
 ## Unreleased
 
+### Fixed
+
+- Mount the demo homepage after its stylesheets load instead of waiting for window `load`, so slow third-party scripts cannot delay chart rendering.
+
 ### Changed
 
 - Showcase measured render and update times against Chart.js, ECharts, and ApexCharts on the demo homepage.
